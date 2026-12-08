@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portal ICM Brasil
 
-## Getting Started
+Portal nacional colaborativo das Igrejas da Comunidade Metropolitana do Brasil.
+*Uma só comunidade, muitas histórias, um amor que não exclui ninguém.*
 
-First, run the development server:
+## O que existe
+
+**Site público**: página inicial editorial, diretório de igrejas com mapa interativo, página de cada igreja
+(apresentação, história, liderança, horários, contatos, notícias, agenda, fotos, vídeos e formulário de contato),
+notícias com filtros (igreja, estado, categoria, data), agenda nacional (mês e lista, com filtros), biblioteca
+**Fé, Diversidade e Espiritualidade**, espaço **Você tem lugar aqui** com canal de contato confidencial,
+central de comunicados, vídeos, busca geral, páginas institucionais, newsletter com consentimento,
+denúncia de conteúdo, compartilhamento em redes sociais, SEO (metadados, sitemap, robots).
+
+**Painel (`/painel`)**: editor visual de textos (fotos, links, vídeos do YouTube), rascunhos, publicação programada,
+fluxo de aprovação, eventos, biblioteca de mídia com álbuns, dados da igreja, equipe e convites, comunicados para todas
+ou algumas igrejas com confirmação de leitura, mensagens recebidas, denúncias, newsletter (exportação CSV),
+usuários e administração nacional, páginas institucionais, estatísticas por igreja e nacionais, registro de atividades.
+
+## Perfis de acesso
+
+| Perfil | Pode |
+|---|---|
+| Administração nacional | Tudo: igrejas, usuários, conteúdo nacional, moderação, comunicados, páginas, estatísticas |
+| Administração da igreja | Dados da própria igreja, equipe, publicar, aprovar, mensagens recebidas pela igreja |
+| Editor(a) da igreja | Criar e editar conteúdo da própria igreja; se a igreja exigir, envia para aprovação |
+| Visitante | Ler e pesquisar o conteúdo público, enviar mensagens e se inscrever na newsletter |
+
+As regras ficam **no banco de dados** (Row Level Security do Postgres), não só na tela: uma igreja não consegue
+editar, excluir ou enviar arquivos para outra, mesmo acessando a API diretamente. `scripts/test-rls.mjs` comprova isso.
+
+## Tecnologia
+
+- Next.js 16 (App Router, Server Actions) + Tailwind CSS 4
+- Supabase: Postgres + RLS, Auth (senhas com bcrypt, convites e recuperação por e-mail), Storage
+- Tiptap (editor visual), Leaflet + OpenStreetMap/CARTO (mapa)
+
+Estrutura: `supabase/migrations` (esquema e permissões), `supabase/seed.sql` (demonstração fictícia),
+`src/app/(site)` (site público), `src/app/painel` (painel), `src/components`, `src/lib`.
+
+## Rodar localmente
+
+Requisitos: Node 20+, Docker.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npx supabase start            # sobe banco, auth e storage locais
+cp .env.example .env.local    # preencha com os valores que o comando acima mostra
+npx supabase db reset         # cria o esquema e carrega a demonstração fictícia
+npm run dev                   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Contas fictícias (senha `icm-demo-2026`): `nacional@demo.icm.br`, `sp.admin@demo.icm.br`,
+`sp.editor@demo.icm.br`, `cabedelo.admin@demo.icm.br`. E-mails locais aparecem em http://127.0.0.1:54324.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Testes de permissão: `set -a; . ./.env.local; set +a; node scripts/test-rls.mjs`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Colocar no ar
 
-## Learn More
+1. **Supabase**: crie um projeto (região São Paulo). Rode `npx supabase link --project-ref <ref>` e
+   `npx supabase db push` para aplicar as migrações. **Não** rode o `seed.sql` em produção.
+2. **Auth** (painel do Supabase → Authentication):
+   - URL Configuration: Site URL = domínio do portal; Redirect URLs = `https://SEU-DOMINIO/**`.
+   - Desative “Allow new users to sign up” (contas só por convite).
+   - Templates de e-mail: traduza para português (convite, recuperação de senha).
+   - SMTP próprio (ex.: Resend, Brevo) para envio confiável de e-mails.
+3. **Vercel**: importe o repositório e configure as variáveis de `.env.example`.
+   `SUPABASE_SERVICE_ROLE_KEY` nunca deve ir para o navegador (só é usada no servidor para convites).
+4. **Primeira pessoa administradora**: `node scripts/criar-admin.mjs email@icm.org "Nome"`.
+5. **Backups**: o plano Pro do Supabase faz backups diários automáticos (recomendado). No plano gratuito,
+   agende `supabase db dump` semanalmente.
 
-To learn more about Next.js, take a look at the following resources:
+## LGPD e privacidade
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Mensagens de contato e acolhimento nunca são públicas: só a liderança destinatária e o nacional leem.
+- Newsletter guarda o texto e a data do consentimento; exclusão a pedido pelo painel.
+- Estatísticas agregadas por página e dia, sem cookies de rastreamento e sem dados de visitantes.
+- Registro de atividades administrativas (quem criou, alterou ou excluiu o quê).
+- Revisar a política de privacidade e os termos com assessoria jurídica antes do lançamento.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Próximas fases sugeridas
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Integração automática com feeds do Instagram/YouTube, envio da newsletter pelo próprio painel, comentários com
+moderação, versões em outros idiomas (estrutura pronta para i18n), doações com plataforma de pagamentos certificada.
