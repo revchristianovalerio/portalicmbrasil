@@ -55,7 +55,7 @@ export function EventForm({ event, churches, isNational }: { event?: EventData; 
           <div className="space-y-4">
             <Field label="Igreja responsável" htmlFor="church_id">
               <select id="church_id" name="church_id" value={churchId ?? ""} onChange={(e) => setChurchId(e.target.value || null)} className={inputCls}>
-                {isNational && <option value="">Evento nacional (ICM Brasil)</option>}
+                {isNational && <option value="">Evento nacional (ICM do Brasil)</option>}
                 {churches.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </Field>

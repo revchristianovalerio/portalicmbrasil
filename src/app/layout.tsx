@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} — Fé que acolhe. Amor que transforma.`, template: `%s · ${SITE.name}` },
   description:
     "Igrejas da Comunidade Metropolitana do Brasil: uma comunidade cristã radicalmente inclusiva, onde todas as pessoas podem viver sua espiritualidade com liberdade, dignidade e inteireza.",
-  openGraph: { type: "website", locale: "pt_BR", siteName: SITE.fullName },
+  openGraph: { type: "website", locale: "pt_BR", siteName: SITE.fullName, images: ["/brand/logo-vertical.png"] },
   alternates: { canonical: "/" },
 };
 

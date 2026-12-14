@@ -33,8 +33,8 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-navy-900 text-white">
-        <div aria-hidden className="absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-violet-600/50 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-48 right-0 h-[28rem] w-[28rem] rounded-full bg-coral-500/30 blur-3xl" />
+        <div aria-hidden className="absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-cyan-500/30 blur-3xl" />
+        <div aria-hidden className="absolute -bottom-48 right-0 h-[28rem] w-[28rem] rounded-full bg-magenta-500/30 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-sm text-sand-100">

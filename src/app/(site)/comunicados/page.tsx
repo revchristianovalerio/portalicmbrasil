@@ -8,7 +8,7 @@ import { DemoBadge } from "@/components/site/DemoBadge";
 import { COMMUNIQUE_KINDS } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Central de comunicados", description: "Comunicados oficiais, cartas pastorais, assembleias, posicionamentos e documentos da ICM Brasil." };
+export const metadata: Metadata = { title: "Central de comunicados", description: "Comunicados oficiais, cartas pastorais, assembleias, posicionamentos e documentos da ICM do Brasil." };
 export const dynamic = "force-dynamic";
 
 export default async function Comunicados({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {

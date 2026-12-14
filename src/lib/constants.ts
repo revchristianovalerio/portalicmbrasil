@@ -1,5 +1,5 @@
 export const SITE = {
-  name: "ICM Brasil",
+  name: "ICM do Brasil",
   fullName: "Igrejas da Comunidade Metropolitana do Brasil",
   motto: "Uma só comunidade, muitas histórias, um amor que não exclui ninguém.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

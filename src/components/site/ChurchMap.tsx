@@ -21,7 +21,7 @@ export function ChurchMap({ churches, height = 520, zoom }: { churches: Pin[]; h
       }).addTo(map);
       const icon = L.divIcon({
         className: "",
-        html: '<span style="display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#D8603F,#7A45AD);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)"></span>',
+        html: '<span style="display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#2BB6D8,#7D71E3,#E815E3);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)"></span>',
         iconSize: [22, 22],
         iconAnchor: [11, 22],
       });

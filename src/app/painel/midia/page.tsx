@@ -34,7 +34,7 @@ export default async function Midia({ searchParams }: { searchParams: Promise<{ 
       {(s.isNational || churches.length > 1) && (
         <form className="mb-6 flex gap-2">
           <select name="igreja" defaultValue={churchId ?? "nacional"} aria-label="Igreja" className={`${inputCls} w-auto`}>
-            {s.isNational && <option value="nacional">ICM Brasil (nacional)</option>}
+            {s.isNational && <option value="nacional">ICM do Brasil (nacional)</option>}
             {churches.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
           <button className="min-h-11 rounded-full bg-navy-900 px-5 font-semibold text-white">Trocar</button>

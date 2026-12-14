@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 
 const PALETTES = [
-  ["#0E1A3A", "#5F2F8C", "#D8603F"],
-  ["#4E2676", "#D8603F", "#F2C94C"],
-  ["#17275A", "#3B82F6", "#E77FB3"],
-  ["#5F2F8C", "#E9825F", "#F5EFE6"],
-  ["#0E1A3A", "#3DAA74", "#F2994A"],
-  ["#243A7A", "#8B5CF6", "#E5484D"],
+  ["#0E1A3A", "#7D71E3", "#2BB6D8"],
+  ["#4632A8", "#E815E3", "#F2C94C"],
+  ["#17275A", "#2BB6D8", "#E77FB3"],
+  ["#5A47C7", "#D8603F", "#F5EFE6"],
+  ["#0E1A3A", "#E815E3", "#7D71E3"],
+  ["#243A7A", "#2BB6D8", "#D8603F"],
 ];
 
 function hash(s: string) {

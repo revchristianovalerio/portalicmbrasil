@@ -65,7 +65,7 @@ export async function PostArticle({ section, slug }: { section: string; slug: st
           {post.church ? (
             <Link href={`/igrejas/${post.church.slug}`} className="text-navy-900 hover:underline">{post.church.name}</Link>
           ) : (
-            <span className="text-navy-900">ICM Brasil · Nacional</span>
+            <span className="text-navy-900">ICM do Brasil · Nacional</span>
           )}
         </div>
         <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-navy-900 sm:text-5xl md:text-6xl">{post.title}</h1>

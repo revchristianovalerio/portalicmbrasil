@@ -66,7 +66,7 @@ export function PostForm({ post, churches, isNational, albums }: { post?: PostDa
           <div className="space-y-4">
             <Field label="Publicar em nome de" htmlFor="church_id">
               <select id="church_id" name="church_id" value={churchId ?? ""} onChange={(e) => setChurchId(e.target.value || null)} className={inputCls}>
-                {isNational && <option value="">ICM Brasil (nacional)</option>}
+                {isNational && <option value="">ICM do Brasil (nacional)</option>}
                 {churches.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </Field>

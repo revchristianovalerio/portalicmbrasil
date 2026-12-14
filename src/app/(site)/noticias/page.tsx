@@ -4,7 +4,7 @@ import { PageHero, FilterBar, FilterSelect, Pagination } from "@/components/site
 import { PostCard, EmptyState } from "@/components/site/Cards";
 import { NEWS_CATEGORIES } from "@/lib/constants";
 
-export const metadata: Metadata = { title: "Notícias", description: "Notícias nacionais, das igrejas locais, artigos, reflexões, testemunhos e projetos comunitários da ICM Brasil." };
+export const metadata: Metadata = { title: "Notícias", description: "Notícias nacionais, das igrejas locais, artigos, reflexões, testemunhos e projetos comunitários da ICM do Brasil." };
 export const dynamic = "force-dynamic";
 const PER_PAGE = 12;
 
@@ -46,7 +46,7 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
       <PageHero eyebrow="Notícias e acontecimentos" title="Notícias da ICM no Brasil" intro="Notícias nacionais e das comunidades locais, comunicados, artigos, reflexões, histórias e projetos." />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <FilterBar action="/noticias">
-          <FilterSelect name="igreja" label="Igreja" value={sp.igreja} options={[["nacional", "ICM Brasil (nacional)"], ...(churches ?? []).map((c) => [c.slug, c.name] as [string, string])]} />
+          <FilterSelect name="igreja" label="Igreja" value={sp.igreja} options={[["nacional", "ICM do Brasil (nacional)"], ...(churches ?? []).map((c) => [c.slug, c.name] as [string, string])]} />
           <FilterSelect name="estado" label="Estado" value={sp.estado} options={states.map((s) => [s, s])} />
           <FilterSelect name="categoria" label="Categoria" value={sp.categoria} options={Object.entries(NEWS_CATEGORIES)} />
           <FilterSelect name="mes" label="Data" value={sp.mes} options={months} />

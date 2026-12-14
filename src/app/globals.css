@@ -5,10 +5,13 @@
   --color-navy-900: #0E1A3A;
   --color-navy-800: #17275A;
   --color-navy-700: #243A7A;
-  --color-violet-700: #4E2676;
-  --color-violet-600: #5F2F8C;
-  --color-violet-500: #7A45AD;
-  --color-violet-100: #EFE7F7;
+  /* Cores do logotipo oficial ICM do Brasil (ciano → lilás → magenta) */
+  --color-violet-700: #4632A8;
+  --color-violet-600: #5A47C7;
+  --color-violet-500: #7D71E3;
+  --color-violet-100: #EEEBFC;
+  --color-cyan-500: #2BB6D8;
+  --color-magenta-500: #E815E3;
   --color-coral-600: #B4462A;
   --color-coral-500: #D8603F;
   --color-coral-400: #E9825F;
@@ -59,7 +62,7 @@ body {
   background: linear-gradient(90deg, #E5484D 0%, #F2994A 18%, #F2C94C 34%, #3DAA74 52%, #3B82F6 70%, #8B5CF6 86%, #E77FB3 100%);
 }
 .pride-text {
-  background: linear-gradient(90deg, #F2994A, #E77FB3, #8B5CF6, #3B82F6);
+  background: linear-gradient(90deg, #2BB6D8, #7D71E3 45%, #E815E3);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -94,3 +97,6 @@ body {
 }
 
 .leaflet-container { font-family: var(--font-sans); z-index: 0; }
+
+/* Degradê da marca (ciano → magenta), usado em detalhes */
+.brand-gradient { background: linear-gradient(135deg, #2BB6D8 0%, #7D71E3 50%, #E815E3 100%); }

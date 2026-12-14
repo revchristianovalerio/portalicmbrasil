@@ -31,7 +31,7 @@ export function PostCard({ post, size = "md", priority = false }: { post: PostCa
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.12em]">
         <span className="text-coral-600">{categoryLabel(post.section, post.category)}</span>
         {post.section === "biblioteca" && post.format !== "texto" && <span className="text-violet-600">{FORMATS[post.format]}</span>}
-        <span className="text-muted">{post.church ? post.church.name : "ICM Brasil · Nacional"}</span>
+        <span className="text-muted">{post.church ? post.church.name : "ICM do Brasil · Nacional"}</span>
       </div>
       <h3 className={`font-display mt-2 font-semibold leading-tight text-navy-900 ${lg ? "text-3xl sm:text-4xl" : size === "sm" ? "text-lg" : "text-xl"}`}>
         <Link href={href} className="after:absolute after:inset-0 hover:underline decoration-coral-500 decoration-2 underline-offset-4">

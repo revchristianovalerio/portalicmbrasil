@@ -13,7 +13,7 @@ export async function InstitutionalPage({ slug }: { slug: string }) {
   if (!page) notFound();
   return (
     <>
-      <PageHero eyebrow="ICM Brasil" title={page.title} intro={page.excerpt} />
+      <PageHero eyebrow="ICM do Brasil" title={page.title} intro={page.excerpt} />
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6"><RichText html={page.content_html} /></div>
     </>
   );

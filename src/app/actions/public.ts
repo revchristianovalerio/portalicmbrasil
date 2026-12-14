@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 export type FormState = { ok?: boolean; message?: string; errors?: Record<string, string> };
 
 const CONSENT_NEWSLETTER =
-  "Autorizo a ICM Brasil a usar meu nome e e-mail exclusivamente para enviar a newsletter. Posso cancelar a qualquer momento.";
+  "Autorizo a ICM do Brasil a usar meu nome e e-mail exclusivamente para enviar a newsletter. Posso cancelar a qualquer momento.";
 
 export async function subscribeNewsletter(_: FormState, form: FormData): Promise<FormState> {
   if (form.get("website")) return { ok: true, message: "Inscrição recebida." }; // armadilha anti-robô

@@ -85,7 +85,7 @@ export function Sidebar({ isNational, isAnyAdmin, pending, messages, name, churc
   return (
     <>
       <div className="sticky top-0 z-40 flex items-center justify-between bg-navy-950 px-4 py-3 lg:hidden">
-        <Link href="/painel"><Logo light /></Link>
+        <Link href="/painel"><Logo light className="h-9 w-auto" /></Link>
         <button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="painel-menu" aria-label={open ? "Fechar menu" : "Abrir menu"} className="grid h-11 w-11 place-items-center rounded-full text-white">
           {open ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>

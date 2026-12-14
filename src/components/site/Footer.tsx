@@ -40,7 +40,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div className="space-y-6">
-            <Logo light />
+            <Logo light className="h-14 w-auto" />
             <p className="font-display max-w-md text-2xl leading-snug text-white">{SITE.motto}</p>
             <div>
               <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-sand-300">Newsletter</h2>

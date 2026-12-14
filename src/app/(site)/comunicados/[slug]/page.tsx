@@ -30,7 +30,7 @@ export default async function Communique({ params }: { params: Promise<{ slug: s
       {!c.is_public && <p className="mb-4 rounded-xl bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700">Comunicado interno — visível apenas para lideranças.</p>}
       <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-coral-600">
         {c.is_urgent && <span className="rounded bg-coral-600 px-2 py-0.5 text-white">Urgente</span>}
-        {COMMUNIQUE_KINDS[c.kind]} · ICM Brasil
+        {COMMUNIQUE_KINDS[c.kind]} · ICM do Brasil
       </p>
       <h1 className="font-display mt-3 text-4xl font-semibold leading-tight text-navy-900 sm:text-5xl">{c.title}</h1>
       <p className="mt-4 flex items-center gap-3 text-muted">{formatDate(c.published_at)} {c.is_demo && <DemoBadge />}</p>
