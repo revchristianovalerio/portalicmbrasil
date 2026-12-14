@@ -1,16 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { supabasePublishableKey, supabaseUrl } from "@/lib/env";
 
 // Renova a sessão do Supabase em cada requisição e protege o painel.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)) {
-    console.error("Portal ICM: variáveis do Supabase ausentes (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY).");
+  const url = supabaseUrl();
+  const key = supabasePublishableKey();
+  if (!url || !key) {
+    console.error("Portal ICM: variáveis do Supabase ausentes (SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY).");
     return response;
   }
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)!,
+    url,
+    key,
     {
       cookies: {
         getAll() {

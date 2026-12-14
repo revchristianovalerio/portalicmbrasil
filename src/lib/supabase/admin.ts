@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { supabaseSecretKey, supabaseUrl } from "@/lib/env";
 
 /**
  * Cliente com chave de serviço. Ignora RLS — usar SOMENTE no servidor e
@@ -7,7 +8,7 @@ import { createClient } from "@supabase/supabase-js";
  * Usado apenas para criar contas de usuários (convites).
  */
 export function createAdminClient() {
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+  return createClient(supabaseUrl()!, supabaseSecretKey()!, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

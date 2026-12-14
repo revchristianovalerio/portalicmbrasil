@@ -1,3 +1,4 @@
+import { supabasePublishableKey, supabaseUrl } from "@/lib/env";
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE, SECTION_PATHS } from "@/lib/constants";
@@ -5,7 +6,7 @@ import { SITE, SECTION_PATHS } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)!);
+  const supabase = createClient(supabaseUrl()!, supabasePublishableKey()!);
   const [c, p, e, m] = await Promise.all([
     supabase.from("churches").select("slug, updated_at").neq("status", "inativa"),
     supabase.from("posts").select("slug, section, updated_at").eq("status", "published").lte("published_at", new Date().toISOString()),

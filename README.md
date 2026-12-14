@@ -64,8 +64,12 @@ Testes de permissão: `set -a; . ./.env.local; set +a; node scripts/test-rls.mjs
    - Desative “Allow new users to sign up” (contas só por convite).
    - Templates de e-mail: traduza para português (convite, recuperação de senha).
    - SMTP próprio (ex.: Resend, Brevo) para envio confiável de e-mails.
-3. **Vercel**: importe o repositório e configure as variáveis de `.env.example`.
-   `SUPABASE_SERVICE_ROLE_KEY` nunca deve ir para o navegador (só é usada no servidor para convites).
+3. **Vercel**: importe o repositório e configure as variáveis de `.env.example`
+   (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_URL`), sem o prefixo
+   `NEXT_PUBLIC_`. Todas são lidas no servidor. Só o endereço e a chave **publicável** são entregues ao
+   navegador, pelo layout, porque o envio de arquivos e a confirmação de convites precisam deles; essa chave
+   é feita para ser pública e os dados são protegidos pelo RLS. `SUPABASE_SERVICE_ROLE_KEY` nunca sai do
+   servidor. Os nomes antigos com `NEXT_PUBLIC_` continuam aceitos. Confira em `/api/saude`.
 4. **Primeira pessoa administradora**: `node scripts/criar-admin.mjs email@icm.org "Nome"`.
 5. **Backups**: o plano Pro do Supabase faz backups diários automáticos (recomendado). No plano gratuito,
    agende `supabase db dump` semanalmente.

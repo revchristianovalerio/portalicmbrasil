@@ -1,3 +1,4 @@
+import { supabaseUrl } from "@/lib/env";
 import type { Metadata } from "next";
 import { AuthShell } from "@/components/admin/AuthShell";
 import { LoginForm } from "./LoginForm";
@@ -6,7 +7,7 @@ export const metadata: Metadata = { title: "Entrar", robots: { index: false } };
 
 export default async function Entrar({ searchParams }: { searchParams: Promise<{ next?: string; saiu?: string; erro?: string }> }) {
   const sp = await searchParams;
-  const demo = process.env.NEXT_PUBLIC_SUPABASE_URL?.includes("127.0.0.1");
+  const demo = supabaseUrl()?.includes("127.0.0.1");
   return (
     <AuthShell title="Entrar no painel">
       {sp.saiu && <p className="mb-6 rounded-xl bg-[#E3F4EA] px-4 py-3 text-sm text-[#1D5B3A]" role="status">Você saiu do painel com segurança.</p>}

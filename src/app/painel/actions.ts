@@ -1,4 +1,5 @@
 "use server";
+import { siteUrl } from "@/lib/env";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -272,7 +273,7 @@ export async function addMember(_: ActionState, f: FormData): Promise<ActionStat
   if (!userId) {
     const { data, error } = await admin.auth.admin.inviteUserByEmail(email, {
       data: { full_name: name },
-      redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/confirmar?next=/painel/conta`,
+      redirectTo: `${siteUrl()}/auth/confirmar?next=/painel/conta`,
     });
     if (error) return { message: `Não foi possível convidar: ${error.message}` };
     userId = data.user.id;
@@ -313,7 +314,7 @@ export async function inviteNational(_: ActionState, f: FormData): Promise<Actio
   if (!userId) {
     const { data, error } = await admin.auth.admin.inviteUserByEmail(email, {
       data: { full_name: String(f.get("full_name") ?? "") },
-      redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/confirmar?next=/painel/conta`,
+      redirectTo: `${siteUrl()}/auth/confirmar?next=/painel/conta`,
     });
     if (error) return { message: error.message };
     userId = data.user.id;

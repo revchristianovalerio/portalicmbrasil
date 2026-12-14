@@ -1,4 +1,5 @@
 "use server";
+import { siteUrl } from "@/lib/env";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -18,7 +19,7 @@ export async function requestReset(_: AuthState, f: FormData): Promise<AuthState
   const email = String(f.get("email") ?? "").trim();
   const supabase = await createClient();
   await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=/painel/conta`,
+    redirectTo: `${siteUrl()}/auth/callback?next=/painel/conta`,
   });
   // Mesma resposta exista ou não a conta (não revela quem tem cadastro)
   return { ok: true, message: "Se houver uma conta com este e-mail, você receberá um link para criar uma nova senha." };
