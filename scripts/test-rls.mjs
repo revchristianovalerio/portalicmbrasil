@@ -2,7 +2,7 @@
 // Uso: node scripts/test-rls.mjs
 import { createClient } from "@supabase/supabase-js";
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54321";
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const SP = "10000000-0000-4000-a000-000000000001";
 const CAB = "10000000-0000-4000-a000-000000000002";
 let pass = 0, fail = 0;
