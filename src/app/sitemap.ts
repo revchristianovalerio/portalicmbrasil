@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from("events").select("slug, updated_at").eq("status", "published"),
     supabase.from("communiques").select("slug, updated_at").eq("status", "published").eq("is_public", true),
   ]);
-  const base = ["", "/igrejas", "/noticias", "/agenda", "/espiritualidade", "/voce-tem-lugar-aqui", "/comunicados", "/sobre", "/nossa-historia", "/contato", "/videos", "/privacidade", "/termos"];
+  const base = ["", "/igrejas", "/noticias", "/agenda", "/espiritualidade", "/voce-tem-lugar-aqui", "/comunicados", "/sobre", "/missao-visao-valores", "/nossa-historia", "/memoria-em-imagens", "/contato", "/videos", "/privacidade", "/termos"];
   return [
     ...base.map((u) => ({ url: `${SITE.url}${u}` })),
     ...(c.data ?? []).map((x) => ({ url: `${SITE.url}/igrejas/${x.slug}`, lastModified: x.updated_at })),

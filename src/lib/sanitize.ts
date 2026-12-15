@@ -11,7 +11,7 @@ export function cleanHtml(html: string) {
       a: ["href", "target", "rel"],
       img: ["src", "alt", "title", "width", "height", "loading"],
       iframe: ["src", "width", "height", "allowfullscreen", "frameborder", "allow", "title"],
-      div: ["data-youtube-video"],
+      div: ["data-youtube-video", "data-timeline", "data-timeline-item"],
     },
     allowedSchemes: ["http", "https", "mailto", "tel"],
     allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com", "player.vimeo.com"],

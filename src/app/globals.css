@@ -100,3 +100,18 @@ body {
 
 /* Degradê da marca (ciano → magenta), usado em detalhes */
 .brand-gradient { background: linear-gradient(135deg, #2BB6D8 0%, #7D71E3 50%, #E815E3 100%); }
+
+/* Linha do tempo (Nossa história) */
+.prose-icm [data-timeline] { position: relative; margin-top: 1.5em; padding-left: 2rem; }
+.prose-icm [data-timeline]::before {
+  content: ""; position: absolute; left: 0.45rem; top: 0.4rem; bottom: 0.4rem; width: 3px; border-radius: 3px;
+  background: linear-gradient(to bottom, var(--color-cyan-500), var(--color-violet-500), var(--color-magenta-500));
+}
+.prose-icm [data-timeline-item] { position: relative; }
+.prose-icm [data-timeline-item] + [data-timeline-item] { margin-top: 2em; }
+.prose-icm [data-timeline-item] > * + * { margin-top: 0.7em; }
+.prose-icm [data-timeline-item]::before {
+  content: ""; position: absolute; left: -1.95rem; top: 0.45rem; width: 1rem; height: 1rem; border-radius: 9999px;
+  background: #fff; border: 3px solid var(--color-violet-600);
+}
+.prose-icm [data-timeline-item] > h3 { margin-top: 0; color: var(--color-violet-600); }

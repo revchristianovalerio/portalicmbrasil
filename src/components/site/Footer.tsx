@@ -8,7 +8,9 @@ const COLS = [
     title: "Institucional",
     links: [
       { href: "/sobre", label: "Quem somos" },
+      { href: "/missao-visao-valores", label: "Missão, visão e valores" },
       { href: "/nossa-historia", label: "Nossa história" },
+      { href: "/memoria-em-imagens", label: "Memória em imagens" },
       { href: "/comunicados", label: "Comunicados oficiais" },
       { href: "/contato", label: "Contato" },
     ],
