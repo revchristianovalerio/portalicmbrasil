@@ -5,7 +5,8 @@ import Image from "@tiptap/extension-image";
 import Youtube from "@tiptap/extension-youtube";
 import { Placeholder } from "@tiptap/extensions";
 import { useRef, useState } from "react";
-import { Bold, Italic, Heading2, Heading3, List, ListOrdered, Quote, Link2, ImagePlus, PlaySquare as YoutubeIcon, Undo2, Redo2, Minus } from "lucide-react";
+import { Bold, Italic, Heading2, Heading3, List, ListOrdered, Quote, Link2, ImagePlus, PlaySquare as YoutubeIcon, Undo2, Redo2, Minus, Milestone } from "lucide-react";
+import { Timeline, TimelineItem, insertMilestone } from "./timeline";
 import { uploadFile } from "./upload";
 
 function Btn({ on, active, label, children, disabled }: { on: () => void; active?: boolean; label: string; children: React.ReactNode; disabled?: boolean }) {
@@ -43,6 +44,12 @@ function Toolbar({ editor, churchId }: { editor: Editor; churchId: string | null
         const url = window.prompt("Cole o link do vídeo do YouTube:");
         if (url) c().setYoutubeVideo({ src: url }).run();
       }}><YoutubeIcon className="h-4 w-4" /></Btn>
+      <Btn label="Adicionar marco à linha do tempo" active={editor.isActive("timelineItem")} on={() => {
+        const year = window.prompt("Ano do marco (ex.: 2024):");
+        if (!year) return;
+        const title = window.prompt("Título do marco:") ?? "";
+        insertMilestone(editor, year.trim(), title.trim() || "Novo marco");
+      }}><Milestone className="h-4 w-4" /></Btn>
       <span className="mx-1 w-px bg-sand-200" aria-hidden />
       <Btn label="Desfazer" on={() => c().undo().run()}><Undo2 className="h-4 w-4" /></Btn>
       <Btn label="Refazer" on={() => c().redo().run()}><Redo2 className="h-4 w-4" /></Btn>
@@ -72,6 +79,8 @@ export function RichEditor({ name, initial, churchId, placeholder = "Escreva aqu
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3] }, link: { openOnClick: false, autolink: true } }),
       Image,
+      Timeline,
+      TimelineItem,
       Youtube.configure({ nocookie: true, modestBranding: true }),
       Placeholder.configure({ placeholder }),
     ],

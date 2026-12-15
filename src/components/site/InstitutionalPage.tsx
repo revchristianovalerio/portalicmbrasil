@@ -14,7 +14,7 @@ export async function InstitutionalPage({ slug }: { slug: string }) {
   return (
     <>
       <PageHero eyebrow="ICM do Brasil" title={page.title} intro={page.excerpt} />
-      <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6"><RichText html={page.content_html} /></div>
+      <div data-edit-href={`/painel/paginas#${page.slug}`} className="mx-auto max-w-3xl px-4 py-14 sm:px-6"><RichText html={page.content_html} /></div>
     </>
   );
 }

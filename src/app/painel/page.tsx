@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Newspaper, CalendarDays, Images, CheckCircle2, Megaphone } from "lucide-react";
+import { Newspaper, CalendarDays, Images, CheckCircle2, Megaphone, Plus } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PageTitle, Card, Flash, StatusPill } from "@/components/admin/ui";
@@ -29,13 +29,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     { href: "/painel/conteudos/novo", label: "Escrever notícia", icon: Newspaper },
     { href: "/painel/eventos/novo", label: "Cadastrar evento", icon: CalendarDays },
     { href: "/painel/midia", label: "Enviar fotos", icon: Images },
+    { href: "/painel/publicar", label: "Outras publicações", icon: Plus },
   ];
   return (
     <>
       <Flash erro={sp.erro} />
       {sp["boas-vindas"] && <p className="mb-6 rounded-xl bg-violet-100 px-4 py-3 text-violet-700">Boas-vindas! Defina sua senha em <Link href="/painel/conta" className="font-semibold underline">Minha conta</Link>.</p>}
       <PageTitle title={`Olá${first ? `, ${first}` : ""}!`} subtitle={s.isNational ? "Você é da administração nacional." : s.memberships.map((m) => `${ROLE_LABELS[m.role]} · ${m.church.name}`).join(" — ")} />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {actions.map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className="flex items-center gap-4 rounded-2xl bg-navy-900 p-5 font-semibold text-white transition hover:bg-violet-700">
             <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/10"><Icon className="h-6 w-6" aria-hidden /></span>{label}

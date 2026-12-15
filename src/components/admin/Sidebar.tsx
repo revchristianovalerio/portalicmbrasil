@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  LayoutDashboard, Newspaper, CalendarDays, Images, Church, Users, CheckCircle2, Megaphone, FileText, Mail, Flag, BarChart3, History, Inbox, UserCircle, Menu, X, ExternalLink,
+  LayoutDashboard, Newspaper, CalendarDays, Images, Church, Users, CheckCircle2, Megaphone, FileText, Mail, Flag, BarChart3, History, Inbox, UserCircle, Menu, X, ExternalLink, Plus,
 } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 
@@ -95,6 +95,10 @@ export function Sidebar({ isNational, isAnyAdmin, pending, messages, name, churc
         className={`${open ? "block" : "hidden"} fixed inset-x-0 bottom-0 top-[68px] z-30 overflow-y-auto bg-navy-950 p-4 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0`}
       >
         <Link href="/painel" className="mb-8 hidden px-2 pt-2 lg:block"><Logo light /></Link>
+        <Link href="/painel/publicar" onClick={() => setOpen(false)} aria-current={pathname === "/painel/publicar" ? "page" : undefined}
+          className="brand-gradient mb-6 flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-base font-bold text-white shadow-lg transition hover:brightness-110">
+          <Plus className="h-5 w-5" aria-hidden />Publicar
+        </Link>
         {nav}
         <div className="mt-8 space-y-1 border-t border-white/10 pt-4">
           <Link href="/painel/conta" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sand-100 hover:bg-white/5"><UserCircle className="h-5 w-5" aria-hidden /><span className="truncate">{name || "Minha conta"}</span></Link>

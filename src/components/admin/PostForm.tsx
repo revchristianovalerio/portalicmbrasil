@@ -14,10 +14,10 @@ export type PostData = {
   album_id: string | null; status: string; published_at: string | null; is_featured: boolean;
 };
 
-export function PostForm({ post, churches, isNational, albums }: { post?: PostData; churches: ChurchOption[]; isNational: boolean; albums: { id: string; title: string; church_id: string | null }[] }) {
+export function PostForm({ post, churches, isNational, albums, defaultSection }: { post?: PostData; churches: ChurchOption[]; isNational: boolean; albums: { id: string; title: string; church_id: string | null }[]; defaultSection?: string }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(savePost, {});
   const [churchId, setChurchId] = useState<string | null>(post ? post.church_id : isNational ? null : churches[0]?.id ?? null);
-  const [section, setSection] = useState(post?.section ?? "noticias");
+  const [section, setSection] = useState(post?.section ?? (defaultSection && SECTION_CATEGORIES[defaultSection] ? defaultSection : "noticias"));
   const current = churches.find((c) => c.id === churchId);
   const canPublish = isNational || !!current?.canPublish;
   const canFeature = isNational || !!current?.isAdmin;

@@ -1,6 +1,7 @@
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { TrackView } from "@/components/site/Forms";
+import { AdminBar } from "@/components/site/AdminBar";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </main>
       <Footer />
       <TrackView />
+      <AdminBar />
     </>
   );
 }

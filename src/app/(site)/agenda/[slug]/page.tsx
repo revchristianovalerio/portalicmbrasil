@@ -34,7 +34,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   if (!e) notFound();
   const cancelled = e.status === "cancelled";
   return (
-    <article>
+    <article data-edit-href={`/painel/eventos/${e.id}`}>
       <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         <nav aria-label="Trilha" className="mb-6 text-sm text-muted"><Link href="/agenda" className="hover:underline">Agenda</Link> / {EVENT_CATEGORIES[e.category]}</nav>
         {cancelled && <p className="mb-4 rounded-xl bg-coral-600 px-4 py-3 font-semibold text-white" role="status">Este evento foi cancelado.</p>}

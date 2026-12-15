@@ -47,7 +47,7 @@ export async function PostArticle({ section, slug }: { section: string; slug: st
   const path = postHref(post);
 
   return (
-    <article>
+    <article data-edit-href={`/painel/conteudos/${post.id}`}>
       {!isPublished && (
         <div className="bg-coral-100 px-4 py-3 text-center text-sm font-semibold text-coral-600" role="status">
           Pré-visualização — este conteúdo ainda não está publicado ({post.status}).
