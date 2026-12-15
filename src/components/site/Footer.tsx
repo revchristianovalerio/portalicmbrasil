@@ -2,38 +2,9 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./Forms";
 import { SITE } from "@/lib/constants";
+import { NAV_GROUPS } from "@/lib/nav";
 
-const COLS = [
-  {
-    title: "Institucional",
-    links: [
-      { href: "/sobre", label: "Quem somos" },
-      { href: "/missao-visao-valores", label: "Missão, visão e valores" },
-      { href: "/nossa-historia", label: "Nossa história" },
-      { href: "/memoria-em-imagens", label: "Memória em imagens" },
-      { href: "/comunicados", label: "Comunicados oficiais" },
-      { href: "/contato", label: "Contato" },
-    ],
-  },
-  {
-    title: "Comunidades",
-    links: [
-      { href: "/igrejas", label: "Nossas igrejas" },
-      { href: "/agenda", label: "Agenda nacional" },
-      { href: "/noticias", label: "Notícias" },
-      { href: "/painel", label: "Área das igrejas" },
-    ],
-  },
-  {
-    title: "Espiritualidade",
-    links: [
-      { href: "/espiritualidade", label: "Fé, Diversidade e Espiritualidade" },
-      { href: "/voce-tem-lugar-aqui", label: "Você tem lugar aqui" },
-      { href: "/videos", label: "Vídeos e transmissões" },
-      { href: "/busca", label: "Pesquisar" },
-    ],
-  },
-];
+const COLS = NAV_GROUPS;
 
 export function Footer() {
   return (
