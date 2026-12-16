@@ -33,6 +33,7 @@ export const NAV_GROUPS: NavGroup[] = [
     href: "/espiritualidade",
     links: [
       { href: "/espiritualidade", label: "Fé, Diversidade e Espiritualidade" },
+      { href: "/biblioteca", label: "Biblioteca de estudos" },
       { href: "/voce-tem-lugar-aqui", label: "Você tem lugar aqui" },
       { href: "/videos", label: "Vídeos e transmissões" },
       { href: "/busca", label: "Pesquisar" },

@@ -503,3 +503,30 @@ export async function signOut() {
   await supabase.auth.signOut();
   redirect("/entrar?saiu=1");
 }
+
+// ---------------------------------------------------------------------
+// Página Espiritualidade (frases e imagens)
+// ---------------------------------------------------------------------
+export async function saveSpirituality(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireNational();
+  const { IMAGE_SLOTS } = await import("@/lib/espiritualidade");
+  const phrases = String(f.get("phrases") ?? "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 30);
+  if (!phrases.length) return { message: "Escreva pelo menos uma frase." };
+  const images: Record<string, { url: string; alt: string }> = {};
+  for (const slot of IMAGE_SLOTS) {
+    const url = str(f, `img_${slot.id}`);
+    if (!url) continue;
+    if (!/^https?:\/\//.test(url)) return { message: `O link da imagem "${slot.label}" precisa começar com https://` };
+    const alt = str(f, `alt_${slot.id}`);
+    if (!alt) return { message: `Descreva a imagem "${slot.label}" para quem usa leitor de tela.` };
+    images[slot.id] = { url, alt };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.from("site_content").upsert({ key: "espiritualidade", value: { phrases, images } });
+  if (error) {
+    if (/site_content/.test(error.message)) return { message: "Falta instalar a tabela: rode o arquivo 6-pagina-espiritualidade.sql no Supabase." };
+    return { message: friendly(error) };
+  }
+  revalidatePath("/espiritualidade");
+  return { ok: true, message: "Página Espiritualidade atualizada." };
+}

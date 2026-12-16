@@ -194,7 +194,7 @@ export default async function Home() {
       {/* INSPIRAÇÃO */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6" aria-labelledby="inspiracao-titulo">
         <div id="inspiracao-titulo">
-          <SectionHeading eyebrow="Conteúdo para inspiração" title="Fé, Diversidade e Espiritualidade" href="/espiritualidade" linkLabel="Abrir a biblioteca" />
+          <SectionHeading eyebrow="Conteúdo para inspiração" title="Fé, Diversidade e Espiritualidade" href="/biblioteca" linkLabel="Abrir a biblioteca" />
         </div>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {lib.map((p) => <PostCard key={p.id} post={p} />)}

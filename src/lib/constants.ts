@@ -58,7 +58,7 @@ export const SECTION_LABELS: Record<string, string> = {
 
 export const SECTION_PATHS: Record<string, string> = {
   noticias: "/noticias",
-  biblioteca: "/espiritualidade",
+  biblioteca: "/biblioteca",
   acolhimento: "/voce-tem-lugar-aqui",
 };
 

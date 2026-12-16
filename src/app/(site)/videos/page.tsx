@@ -15,7 +15,7 @@ export default async function Videos() {
   ]);
   const items = [
     ...(media ?? []).map((m) => ({ id: m.id, url: m.url, title: m.title ?? "Vídeo", sub: (m.church as unknown as { name: string } | null)?.name ?? "ICM do Brasil", href: null as string | null })),
-    ...(posts ?? []).map((p) => ({ id: p.id, url: p.video_url!, title: p.title, sub: "Publicação", href: `/${p.section === "biblioteca" ? "espiritualidade" : p.section === "acolhimento" ? "voce-tem-lugar-aqui" : "noticias"}/${p.slug}` })),
+    ...(posts ?? []).map((p) => ({ id: p.id, url: p.video_url!, title: p.title, sub: "Publicação", href: `/${p.section === "biblioteca" ? "biblioteca" : p.section === "acolhimento" ? "voce-tem-lugar-aqui" : "noticias"}/${p.slug}` })),
   ];
   return (
     <>

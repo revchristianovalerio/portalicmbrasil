@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Newspaper, CalendarDays, Images, Video, Sparkles, HeartHandshake, Megaphone, FileText } from "lucide-react";
+import { Newspaper, CalendarDays, Images, Video, Sparkles, HeartHandshake, Megaphone, FileText, Flower2 } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { PageTitle } from "@/components/admin/ui";
 
@@ -15,12 +15,13 @@ export default async function Publicar() {
     { href: "/painel/eventos/novo", title: "Evento", text: "Culto, encontro, retiro ou celebração, com data, local e inscrição.", icon: CalendarDays, where: "Agenda" },
     { href: "/painel/midia", title: "Fotos", text: "Crie um álbum e envie as fotos de um encontro ou celebração.", icon: Images, where: "Galeria" },
     { href: "/painel/midia?tipo=video", title: "Vídeo", text: "Cole o link de um vídeo do YouTube ou Vimeo.", icon: Video, where: "Vídeos" },
-    { href: "/painel/conteudos/novo?secao=biblioteca", title: "Fé, diversidade e espiritualidade", text: "Estudos bíblicos, orações, liturgias e materiais de formação.", icon: Sparkles, where: "Biblioteca" },
+    { href: "/painel/conteudos/novo?secao=biblioteca", title: "Biblioteca de estudos", text: "Estudos bíblicos, orações, liturgias e materiais de formação.", icon: Sparkles, where: "Biblioteca" },
     { href: "/painel/conteudos/novo?secao=acolhimento", title: "Você tem lugar aqui", text: "Textos de acolhimento para quem está chegando.", icon: HeartHandshake, where: "Acolhimento" },
   ];
   if (s.isNational) {
     opts.push(
       { href: "/painel/comunicados/novo", title: "Comunicado nacional", text: "Aviso para todas as igrejas ou só para algumas.", icon: Megaphone, where: "Comunicados" },
+      { href: "/painel/espiritualidade", title: "Página Espiritualidade", text: "Troque as frases de “Palavras para florescer” e as fotos de cada seção.", icon: Flower2, where: "Espiritualidade" },
       { href: "/painel/paginas", title: "Página institucional", text: "Quem somos, missão, história, memória e outras páginas fixas.", icon: FileText, where: "Institucional" },
     );
   }

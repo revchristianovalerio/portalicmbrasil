@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  LayoutDashboard, Newspaper, CalendarDays, Images, Church, Users, CheckCircle2, Megaphone, FileText, Mail, Flag, BarChart3, History, Inbox, UserCircle, Menu, X, ExternalLink, Plus,
+  LayoutDashboard, Newspaper, CalendarDays, Images, Church, Users, CheckCircle2, Megaphone, FileText, Mail, Flag, BarChart3, History, Inbox, UserCircle, Menu, X, ExternalLink, Plus, Flower2,
 } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 
@@ -46,6 +46,7 @@ export function Sidebar({ isNational, isAnyAdmin, pending, messages, name, churc
           items: [
             { href: "/painel/usuarios", label: "Usuários e lideranças", icon: Users },
             { href: "/painel/paginas", label: "Páginas institucionais", icon: FileText },
+            { href: "/painel/espiritualidade", label: "Página Espiritualidade", icon: Flower2 },
             { href: "/painel/newsletter", label: "Newsletter", icon: Mail },
             { href: "/painel/denuncias", label: "Denúncias", icon: Flag },
           ],

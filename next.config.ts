@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "16mb" },
   },
+  async redirects() {
+    // A antiga biblioteca ficava em /espiritualidade/<texto>; agora fica em /biblioteca/<texto>.
+    return [{ source: "/espiritualidade/:slug", destination: "/biblioteca/:slug", permanent: true }];
+  },
   async headers() {
     return [
       {

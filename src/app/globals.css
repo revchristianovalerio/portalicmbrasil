@@ -115,3 +115,10 @@ body {
   background: #fff; border: 3px solid var(--color-violet-600);
 }
 .prose-icm [data-timeline-item] > h3 { margin-top: 0; color: var(--color-violet-600); }
+
+/* Página Espiritualidade: entrada suave das seções (só com JavaScript e sem "movimento reduzido") */
+.reveal-ready [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
