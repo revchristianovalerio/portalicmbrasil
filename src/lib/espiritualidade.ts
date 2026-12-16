@@ -2,7 +2,7 @@
 // Não resumir nem reescrever: os textos devem ser mantidos exatamente.
 
 export type ArtKind =
-  | "dawn" | "circle" | "portraits" | "book" | "prism" | "body" | "rest" | "dialogue" | "cosmos" | "justice" | "joy" | "community" | "bloom" | "path";
+  | "dawn" | "circle" | "portraits" | "book" | "prism" | "body" | "rest" | "dialogue" | "cosmos" | "justice" | "joy" | "community" | "bloom" | "path" | "table";
 
 export type Section = {
   id: string;

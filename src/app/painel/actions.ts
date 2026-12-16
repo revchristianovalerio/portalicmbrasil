@@ -530,3 +530,63 @@ export async function saveSpirituality(_: ActionState, f: FormData): Promise<Act
   revalidatePath("/espiritualidade");
   return { ok: true, message: "Página Espiritualidade atualizada." };
 }
+
+// ---------------------------------------------------------------------
+// Página "Você tem um lugar aqui"
+// ---------------------------------------------------------------------
+const httpUrl = z.string().trim().max(2000).refine((v) => v === "" || /^https?:\/\//.test(v), "Os links de fotos e vídeos precisam começar com https://");
+const lugarSchema = z.object({
+  sections: z.record(z.string(), z.object({
+    title: z.string().max(300).optional(),
+    paragraphs: z.array(z.string().max(4000)).max(40).optional(),
+    quote: z.string().max(600).optional(),
+    hidden: z.boolean().optional(),
+  })),
+  images: z.record(z.string(), z.object({ url: httpUrl, alt: z.string().trim().max(400) })),
+  faq: z.array(z.object({ q: z.string().trim().min(1).max(400), a: z.string().trim().min(1).max(3000) })).max(60),
+  testimonials: z.array(z.object({
+    name: z.string().trim().max(120),
+    community: z.string().trim().max(160).optional(),
+    text: z.string().trim().max(5000).optional(),
+    photo: z.object({ url: httpUrl, alt: z.string().trim().max(400) }).optional(),
+    video: httpUrl.optional(),
+    consent: z.boolean(),
+    visible: z.boolean(),
+  })).max(50),
+  buttons: z.array(z.object({ label: z.string().trim().max(80), href: z.string().trim().max(500) })).max(6),
+  highlight: z.object({ text: z.string().trim().max(600), visible: z.boolean() }),
+  hidden: z.object({ faq: z.boolean().optional(), find: z.boolean().optional(), closing: z.boolean().optional() }),
+});
+
+export async function saveLugar(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireNational();
+  let raw: unknown;
+  try { raw = JSON.parse(String(f.get("payload") ?? "{}")); } catch { return { message: "Não foi possível ler o formulário." }; }
+  const parsed = lugarSchema.safeParse(raw);
+  if (!parsed.success) return { message: parsed.error.issues[0]?.message ?? "Confira os campos." };
+  const v = parsed.data;
+  // Limpezas e regras de privacidade
+  for (const [k, img] of Object.entries(v.images)) {
+    if (!img.url) { delete v.images[k]; continue; }
+    if (!img.alt) return { message: "Toda foto precisa de uma descrição para quem usa leitor de tela." };
+  }
+  for (const t of v.testimonials) {
+    if (t.visible && !t.consent) return { message: `O testemunho de "${t.name || "sem nome"}" só pode aparecer com a autorização marcada.` };
+    if (t.visible && !t.name) return { message: "Todo testemunho visível precisa de um nome ou pseudônimo autorizado." };
+    if (t.photo && !t.photo.url) delete t.photo;
+    if (t.photo && !t.photo.alt) return { message: `Descreva a foto do testemunho de "${t.name}".` };
+    if (!t.video) delete t.video;
+  }
+  for (const b of v.buttons) {
+    if (b.href && !/^(\/|#|https:\/\/)/.test(b.href)) return { message: `O link do botão "${b.label}" deve começar com /, # ou https://` };
+  }
+  for (const s of Object.values(v.sections)) if (s.paragraphs) s.paragraphs = s.paragraphs.map((p) => p.trim()).filter(Boolean);
+  const supabase = await createClient();
+  const { error } = await supabase.from("site_content").upsert({ key: "voce-tem-um-lugar-aqui", value: v });
+  if (error) {
+    if (/site_content/.test(error.message)) return { message: "Falta instalar a tabela: rode o arquivo 6-pagina-espiritualidade.sql no Supabase." };
+    return { message: friendly(error) };
+  }
+  revalidatePath("/voce-tem-um-lugar-aqui");
+  return { ok: true, message: "Página atualizada." };
+}

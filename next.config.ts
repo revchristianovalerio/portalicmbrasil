@@ -14,7 +14,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // A antiga biblioteca ficava em /espiritualidade/<texto>; agora fica em /biblioteca/<texto>.
-    return [{ source: "/espiritualidade/:slug", destination: "/biblioteca/:slug", permanent: true }];
+    return [
+      { source: "/espiritualidade/:slug", destination: "/biblioteca/:slug", permanent: true },
+      // "Você tem lugar aqui" virou "Você tem um lugar aqui"; os textos antigos ficam em /acolhimento.
+      { source: "/voce-tem-lugar-aqui", destination: "/voce-tem-um-lugar-aqui", permanent: true },
+      { source: "/voce-tem-lugar-aqui/:slug", destination: "/acolhimento/:slug", permanent: true },
+    ];
   },
   async headers() {
     return [

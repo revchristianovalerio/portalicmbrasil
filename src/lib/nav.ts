@@ -34,7 +34,8 @@ export const NAV_GROUPS: NavGroup[] = [
     links: [
       { href: "/espiritualidade", label: "Fé, Diversidade e Espiritualidade" },
       { href: "/biblioteca", label: "Biblioteca de estudos" },
-      { href: "/voce-tem-lugar-aqui", label: "Você tem lugar aqui" },
+      { href: "/voce-tem-um-lugar-aqui", label: "Você tem um lugar aqui" },
+      { href: "/acolhimento", label: "Textos de acolhimento" },
       { href: "/videos", label: "Vídeos e transmissões" },
       { href: "/busca", label: "Pesquisar" },
     ],
@@ -45,5 +46,5 @@ export const NAV_GROUPS: NavGroup[] = [
 export const NAV_DIRECT: NavLink[] = [
   { href: "/noticias", label: "Notícias" },
   { href: "/agenda", label: "Agenda" },
-  { href: "/voce-tem-lugar-aqui", label: "Você tem lugar aqui" },
+  { href: "/voce-tem-um-lugar-aqui", label: "Você tem um lugar aqui" },
 ];

@@ -242,6 +242,28 @@ function Scene({ kind, uid }: { kind: ArtKind; uid: string }) {
           <path d="M0 450 C300 380 500 520 800 450 C1100 380 1300 520 1600 450" fill="none" stroke={C.sage} strokeWidth="6" opacity="0.5" />
         </>
       );
+    case "table":
+      return (
+        <>
+          <rect width="1600" height="900" fill="#EFE3D0" />
+          <ellipse cx="800" cy="520" rx="560" ry="250" fill={C.terra} />
+          <ellipse cx="800" cy="500" rx="540" ry="230" fill="#B8714B" />
+          {/* mãos de várias pessoas ao redor da mesa */}
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+            const a = (i / 8) * Math.PI * 2;
+            const x = 800 + Math.cos(a) * 500;
+            const y = 500 + Math.sin(a) * 215;
+            const skin = [C.skin1, C.skin4, C.skin2, C.skin5, C.skin3, C.skin2, C.skin1, C.skin4][i];
+            return <ellipse key={i} cx={x} cy={y} rx="58" ry="30" fill={skin} transform={`rotate(${(a * 180) / Math.PI + 90} ${x} ${y})`} />;
+          })}
+          {/* pão e cálice, simples */}
+          <ellipse cx="720" cy="490" rx="120" ry="62" fill={C.honey} />
+          <path d="M630 480 Q720 440 810 480" fill="none" stroke="#C9974E" strokeWidth="8" strokeLinecap="round" />
+          <path d="M880 420 L980 420 Q975 500 930 505 Q885 500 880 420 Z" fill={C.gold} />
+          <rect x="924" y="505" width="12" height="40" fill={C.gold} />
+          <ellipse cx="930" cy="550" rx="40" ry="10" fill={C.gold} />
+        </>
+      );
     case "path":
       return (
         <>
@@ -267,7 +289,7 @@ function Scene({ kind, uid }: { kind: ArtKind; uid: string }) {
   }
 }
 
-const WIDE: ArtKind[] = ["dawn", "body", "dialogue", "justice", "joy", "bloom", "path"];
+const WIDE: ArtKind[] = ["dawn", "body", "dialogue", "justice", "joy", "bloom", "path", "table"];
 
 export function Art({ kind, className = "" }: { kind: ArtKind; className?: string }) {
   const wide = WIDE.includes(kind);

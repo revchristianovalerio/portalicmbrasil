@@ -55,7 +55,7 @@ export default async function Home() {
               <Link href="/igrejas" className="rounded-full bg-coral-600 px-6 py-3.5 font-semibold text-white transition hover:bg-coral-500">
                 Encontre uma igreja
               </Link>
-              <Link href="/voce-tem-lugar-aqui" className="rounded-full border border-white/40 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10">
+              <Link href="/voce-tem-um-lugar-aqui" className="rounded-full border border-white/40 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10">
                 Faça parte desta comunidade
               </Link>
             </div>
@@ -170,15 +170,15 @@ export default async function Home() {
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-coral-100">Espaço de acolhimento LGBTQIAPN+</p>
-            <h2 id="acolhimento-titulo" className="font-display text-5xl font-semibold leading-tight sm:text-6xl">Você tem lugar aqui.</h2>
+            <h2 id="acolhimento-titulo" className="font-display text-5xl font-semibold leading-tight sm:text-6xl">Você tem um lugar aqui.</h2>
             <p className="mt-6 max-w-xl text-lg text-violet-100">
               Se você é LGBTQIAPN+ e procura uma comunidade cristã onde possa viver sua fé sem esconder quem é, saiba: Deus não exclui ninguém, e nós também não.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/voce-tem-lugar-aqui" className="rounded-full bg-white px-6 py-3.5 font-semibold text-violet-700 hover:bg-sand-100">
+              <Link href="/voce-tem-um-lugar-aqui" className="rounded-full bg-white px-6 py-3.5 font-semibold text-violet-700 hover:bg-sand-100">
                 Conheça o espaço
               </Link>
-              <Link href="/voce-tem-lugar-aqui#conversar" className="inline-flex items-center gap-2 rounded-full border border-white/50 px-6 py-3.5 font-semibold hover:bg-white/10">
+              <Link href="/voce-tem-um-lugar-aqui#conversar" className="inline-flex items-center gap-2 rounded-full border border-white/50 px-6 py-3.5 font-semibold hover:bg-white/10">
                 <Heart className="h-4 w-4" aria-hidden /> Conversar com uma liderança
               </Link>
             </div>

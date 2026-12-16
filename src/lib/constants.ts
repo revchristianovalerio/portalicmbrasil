@@ -53,13 +53,13 @@ export const SECTION_CATEGORIES: Record<string, Record<string, string>> = {
 export const SECTION_LABELS: Record<string, string> = {
   noticias: "Notícias e artigos",
   biblioteca: "Fé, Diversidade e Espiritualidade",
-  acolhimento: "Você tem lugar aqui",
+  acolhimento: "Textos de acolhimento",
 };
 
 export const SECTION_PATHS: Record<string, string> = {
   noticias: "/noticias",
   biblioteca: "/biblioteca",
-  acolhimento: "/voce-tem-lugar-aqui",
+  acolhimento: "/acolhimento",
 };
 
 export const FORMATS: Record<string, string> = {
