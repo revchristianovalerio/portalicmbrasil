@@ -18,9 +18,17 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0E1A3A", width: "device-width", initialScale: 1 };
 
+// Proteção contra o erro "Failed to execute 'removeChild' on 'Node'" (React #17256 / #11538):
+// o tradutor do Chrome e algumas extensões trocam textos da página por conta própria, e o React
+// tenta remover um nó que já não está lá. Em vez de quebrar a página, o erro é ignorado com um aviso.
+const DOM_GUARD = `(function(){if(typeof Node!=="function"||!Node.prototype)return;var r=Node.prototype.removeChild;Node.prototype.removeChild=function(c){if(c.parentNode!==this){if(window.console)console.warn("Portal ICM: removeChild ignorado (nó alterado por tradutor ou extensão).");return c}return r.apply(this,arguments)};var i=Node.prototype.insertBefore;Node.prototype.insertBefore=function(n,ref){if(ref&&ref.parentNode!==this){if(window.console)console.warn("Portal ICM: insertBefore ajustado (nó alterado por tradutor ou extensão).");return i.call(this,n,null)}return i.apply(this,arguments)}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth" className={`${fraunces.variable} ${inter.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: DOM_GUARD }} />
+      </head>
       <body className="min-h-dvh">
         {/* Endereço e chave publicável (protegida pelo RLS) entregues pelo servidor ao navegador. */}
         <script
