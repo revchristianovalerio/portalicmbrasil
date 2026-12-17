@@ -1,5 +1,7 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState, useTransition } from "react";
+import { Sparkles } from "lucide-react";
+import { sugerirCategoria } from "@/app/painel/ia-actions";
 import { savePost, type ActionState } from "@/app/painel/actions";
 import { RichEditor } from "./RichEditor";
 import { ImageField } from "./ImageField";
@@ -23,9 +25,56 @@ export function PostForm({ post, churches, isNational, albums, defaultSection }:
   const canFeature = isNational || !!current?.isAdmin;
   const categories = SECTION_CATEGORIES[section];
   const published = post?.status === "published";
+  const formRef = useRef<HTMLFormElement>(null);
+  const initialCat = (sec: string) => (post?.section === sec ? post.category : Object.keys(SECTION_CATEGORIES[sec])[0]);
+  const [category, setCategory] = useState(() => initialCat(section));
+  const [format, setFormat] = useState(post?.format ?? "texto");
+  const [aiPending, startAi] = useTransition();
+  const [aiMsg, setAiMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  function changeSection(v: string) {
+    setSection(v);
+    setCategory(initialCat(v));
+    setAiMsg(null);
+  }
+
+  function pedirSugestao() {
+    const form = formRef.current;
+    if (!form) return;
+    const fd = new FormData(form);
+    const val = (k: string) => String(fd.get(k) ?? "");
+    setAiMsg(null);
+    startAi(async () => {
+      const r = await sugerirCategoria({
+        section,
+        title: val("title"),
+        subtitle: val("subtitle"),
+        contentHtml: val("content_html"),
+        fileUrl: val("file_url"),
+        videoUrl: val("video_url"),
+      });
+      if (!r.ok) {
+        setAiMsg({ ok: false, text: r.message });
+        return;
+      }
+      const sg = r.sugestao;
+      if (categories[sg.category]) setCategory(sg.category);
+      if (FORMATS[sg.format]) setFormat(sg.format);
+      const ex = form.elements.namedItem("excerpt");
+      let resumo = "";
+      if (ex instanceof HTMLTextAreaElement && !ex.value.trim() && sg.excerpt) {
+        ex.value = sg.excerpt;
+        resumo = " Também escrevi um resumo, que você pode ajustar.";
+      }
+      setAiMsg({
+        ok: true,
+        text: `Sugestão: ${categories[sg.category] ?? sg.category}${section === "biblioteca" ? ` · ${FORMATS[sg.format] ?? sg.format}` : ""}. ${sg.reason}${resumo} Confira antes de publicar.`,
+      });
+    });
+  }
 
   return (
-    <form action={action} className="grid gap-6 lg:grid-cols-[1fr_320px]">
+    <form ref={formRef} action={action} className="grid gap-6 lg:grid-cols-[1fr_320px]">
       {post?.id && <input type="hidden" name="id" value={post.id} />}
       <div className="space-y-6">
         <Card>
@@ -71,22 +120,37 @@ export function PostForm({ post, churches, isNational, albums, defaultSection }:
               </select>
             </Field>
             <Field label="Seção do portal" htmlFor="section">
-              <select id="section" name="section" value={section} onChange={(e) => setSection(e.target.value)} className={inputCls}>
+              <select id="section" name="section" value={section} onChange={(e) => changeSection(e.target.value)} className={inputCls}>
                 {Object.entries(SECTION_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </Field>
             <Field label="Categoria" htmlFor="category">
-              <select key={section} id="category" name="category" defaultValue={post?.section === section ? post.category : Object.keys(categories)[0]} className={inputCls}>
+              <select id="category" name="category" value={categories[category] ? category : Object.keys(categories)[0]} onChange={(e) => setCategory(e.target.value)} className={inputCls}>
                 {Object.entries(categories).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </Field>
             {section === "biblioteca" && (
               <Field label="Formato" htmlFor="format">
-                <select id="format" name="format" defaultValue={post?.format ?? "texto"} className={inputCls}>
+                <select id="format" name="format" value={format} onChange={(e) => setFormat(e.target.value)} className={inputCls}>
                   {Object.entries(FORMATS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </Field>
             )}
+            <div className="rounded-2xl border border-violet-100 bg-violet-100/40 p-3">
+              <button
+                type="button"
+                onClick={pedirSugestao}
+                disabled={aiPending}
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-600 disabled:opacity-60"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden />
+                {aiPending ? "Lendo a publicação…" : "Sugerir categoria com IA"}
+              </button>
+              <p className="mt-2 text-xs text-muted">A IA lê o título, o texto e o PDF anexado e escolhe entre as categorias já existentes. Você pode mudar a escolha.</p>
+              <p aria-live="polite" className={aiMsg ? `mt-2 rounded-xl px-3 py-2 text-sm ${aiMsg.ok ? "bg-white text-navy-900" : "bg-coral-100 text-coral-600"}` : "sr-only"}>
+                {aiMsg?.text ?? ""}
+              </p>
+            </div>
             <Field label="Assinatura" htmlFor="author_name" hint="Ex.: Rev.ª Fulana, Equipe de Comunicação">
               <input id="author_name" name="author_name" defaultValue={post?.author_name ?? ""} className={inputCls} />
             </Field>

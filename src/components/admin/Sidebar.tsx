@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import {
+import { BookOpen,
   LayoutDashboard, Newspaper, CalendarDays, Images, Church, Users, CheckCircle2, Megaphone, FileText, Mail, Flag, BarChart3, History, Inbox, UserCircle, Menu, X, ExternalLink, Plus, Flower2, HeartHandshake,
 } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
@@ -18,6 +18,7 @@ export function Sidebar({ isNational, isAnyAdmin, pending, messages, name, churc
       items: [
         { href: "/painel", label: "Início", icon: LayoutDashboard },
         { href: "/painel/conteudos", label: "Notícias e artigos", icon: Newspaper },
+        { href: "/painel/biblioteca/nova", label: "Publicar na Biblioteca", icon: BookOpen },
         { href: "/painel/eventos", label: "Eventos", icon: CalendarDays },
         { href: "/painel/midia", label: "Biblioteca de mídia", icon: Images },
         ...(isAnyAdmin ? [{ href: "/painel/aprovacoes", label: "Aprovações", icon: CheckCircle2, badge: pending }] : []),

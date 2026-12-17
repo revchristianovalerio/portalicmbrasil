@@ -15,7 +15,7 @@ export default async function Publicar() {
     { href: "/painel/eventos/novo", title: "Evento", text: "Culto, encontro, retiro ou celebração, com data, local e inscrição.", icon: CalendarDays, where: "Agenda" },
     { href: "/painel/midia", title: "Fotos", text: "Crie um álbum e envie as fotos de um encontro ou celebração.", icon: Images, where: "Galeria" },
     { href: "/painel/midia?tipo=video", title: "Vídeo", text: "Cole o link de um vídeo do YouTube ou Vimeo.", icon: Video, where: "Vídeos" },
-    { href: "/painel/conteudos/novo?secao=biblioteca", title: "Biblioteca de estudos", text: "Estudos bíblicos, orações, liturgias e materiais de formação.", icon: Sparkles, where: "Biblioteca" },
+    { href: "/painel/biblioteca/nova", title: "Biblioteca de estudos", text: "Estudos bíblicos, orações, liturgias e materiais de formação. A IA sugere a categoria.", icon: Sparkles, where: "Biblioteca" },
     { href: "/painel/conteudos/novo?secao=acolhimento", title: "Texto de acolhimento", text: "Reflexões para quem está chegando, publicadas em Textos de acolhimento.", icon: HeartHandshake, where: "Acolhimento" },
   ];
   if (s.isNational) {
